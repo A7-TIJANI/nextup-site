@@ -1,0 +1,17 @@
+---
+import { tList, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const steps = tList<{ title: string; text: string }>(lang, 'home.howSteps');
+---
+<ol>
+  {steps.map((step, i) => (
+    <li><span aria-hidden="true">{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+  ))}
+</ol>
+
+<style>
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-6); list-style: none; margin: 0 0 var(--space-8); padding: 0; }
+  li { border-block-start: 3px solid var(--teal); padding-block-start: var(--space-4); }
+  span { display: block; font-size: 2rem; font-weight: 700; color: var(--lime); }
+  p { margin: 0; }
+</style>

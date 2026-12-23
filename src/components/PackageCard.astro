@@ -1,0 +1,17 @@
+---
+import { t, formatPrice, type Lang } from '../i18n';
+import type pricing from '../data/pricing.json';
+const { lang, pack } = Astro.props as { lang: Lang; pack: (typeof pricing.packages)[number] };
+---
+<li class="card">
+  <h3>{pack.name[lang]}</h3>
+  <p>{pack.positioning[lang]}</p>
+  <p class="price"><bdi dir="ltr">{formatPrice(lang, pack.price)}</bdi> <span>{t(lang, 'common.perMonth')}</span></p>
+  <a class="btn btn-outline" href={`/${lang}/services/#${pack.id}`} aria-label={`${t(lang, 'common.seeDetails')}: ${pack.name[lang]}`}>{t(lang, 'common.seeDetails')}</a>
+</li>
+
+<style>
+  .card { display: flex; flex-direction: column; align-items: flex-start; }
+  .price { margin-block-start: auto; font-size: 2.25rem; font-weight: 700; color: var(--lime-light); }
+  .price span { font-size: 1rem; font-weight: 400; color: var(--white); }
+</style>
