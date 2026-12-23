@@ -1,0 +1,46 @@
+---
+// One <dialog> per work. showModal() gives focus trapping, Esc and focus return.
+// The YouTube iframe is only created when a video is opened (click-to-load).
+import { Image } from 'astro:assets';
+import { asset } from '../lib/images';
+import { clientName, type Work } from '../lib/works';
+import { t, type Lang } from '../i18n';
+const { lang, work } = Astro.props as { lang: Lang; work: Work };
+const client = clientName(work, lang);
+const steps = (['goal', 'done', 'result'] as const)
+  .map((key) => ({ key, text: work.caseStudy?.[key]?.[lang] }))
+  .filter((step) => step.text);
+---
+<dialog id={`work-${work.id}`} aria-labelledby={`title-${work.id}`}>
+  <button class="close" type="button" autofocus>✕ {t(lang, 'work.close')}</button>
+  {work.youtubeId ? (
+    <div
+      class:list={['player', { vertical: work.vertical }]}
+      data-video={`https://www.youtube-nocookie.com/embed/${work.youtubeId}?rel=0&modestbranding=1`}
+      data-title={work.title[lang]}
+    ></div>
+  ) : (
+    <Image class="image" src={asset(work.thumbnail)} alt={work.title[lang]} widths={[360, 720, 1200]} sizes="(max-width: 48rem) 100vw, 48rem" />
+  )}
+  <h2 id={`title-${work.id}`}>{work.title[lang]}</h2>
+  {client && <p>{t(lang, 'work.client')}: {client}</p>}
+  {work.summary?.[lang] && <p>{work.summary[lang]}</p>}
+  {steps.map((step) => (
+    <>
+      <h3>{t(lang, `work.caseStudy.${step.key}`)}</h3>
+      <p>{step.text}</p>
+    </>
+  ))}
+  {work.link && <p><a href={work.link} rel="noopener" target="_blank">{t(lang, 'work.visit')}</a></p>}
+</dialog>
+
+<style>
+  dialog { width: min(48rem, 100% - 2rem); max-height: calc(100% - 2rem); padding: var(--space-4); background: var(--navy-800); color: var(--white); border: 1px solid var(--teal); border-radius: var(--radius-lg); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.75); }
+  .close { display: block; margin-inline-start: auto; margin-block-end: var(--space-3); background: none; border: 2px solid var(--teal); border-radius: var(--radius-sm); color: var(--white); font: inherit; padding: var(--space-2) var(--space-3); cursor: pointer; }
+  .player { aspect-ratio: 16 / 9; width: 100%; margin-block-end: var(--space-4); background: #000; }
+  .player.vertical { aspect-ratio: 9 / 16; width: min(100%, 39vh); margin-inline: auto; }
+  .player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .image { width: 100%; height: auto; margin-block-end: var(--space-4); border-radius: var(--radius-sm); }
+  h2 { font-size: 1.5rem; }
+</style>

@@ -92,7 +92,23 @@
     "empty": "Our first projects are on their way. Follow us to see them first.",
     "followInstagram": "Follow us on Instagram",
     "followTiktok": "Follow us on TikTok",
-    "galleryTitle": "Behind the scenes"
+    "galleryTitle": "Behind the scenes",
+    "filter": "Filter by type",
+    "all": "All",
+    "close": "Close",
+    "client": "Client",
+    "visit": "Visit the project",
+    "categories": {
+      "campaign": "Campaign",
+      "video": "Video",
+      "case-study": "Case study",
+      "client-logo": "Client"
+    },
+    "caseStudy": {
+      "goal": "The goal",
+      "done": "What we did",
+      "result": "The result"
+    }
   },
   "about": {
     "title": "About us",

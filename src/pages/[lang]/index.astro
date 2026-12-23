@@ -6,7 +6,8 @@ import PackageCard from '../../components/PackageCard.astro';
 import Steps from '../../components/Steps.astro';
 import services from '../../data/services.json';
 import pricing from '../../data/pricing.json';
-import works from '../../data/works.json';
+import WorkCard from '../../components/WorkCard.astro';
+import { works } from '../../lib/works';
 import { site, whatsappLink } from '../../data/site';
 import { languages, t, tList, type Lang } from '../../i18n';
 
@@ -15,7 +16,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const whyPoints = tList<string>(lang, 'home.whyPoints');
-const latest = (works as { id: string; title: Record<Lang, string> }[]).slice(-3).reverse();
+const latest = works.slice(-3).reverse(); // newest entries go at the end of works.json
 ---
 <Base lang={lang} title={t(lang, 'meta.home.title')} description={t(lang, 'meta.home.description')}>
   <section class="section container hero">
@@ -53,7 +54,7 @@ const latest = (works as { id: string; title: Record<Lang, string> }[]).slice(-3
   <section class="section container">
     <h2>{t(lang, 'home.workPreviewTitle')}</h2>
     {latest.length ? (
-      <ul class="grid">{latest.map((work) => <li class="card"><h3>{work.title[lang]}</h3></li>)}</ul>
+      <ul class="grid">{latest.map((work) => <li><WorkCard lang={lang} work={work} href={`/${lang}/work/#${work.id}`} /></li>)}</ul>
     ) : (
       <>
         <p>{t(lang, 'work.empty')}</p>

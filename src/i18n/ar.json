@@ -92,7 +92,23 @@
     "empty": "مشاريعنا الأولى في الطريق. تابعنا لتشاهدها أولا.",
     "followInstagram": "تابعنا على إنستغرام",
     "followTiktok": "تابعنا على تيك توك",
-    "galleryTitle": "كواليس التصوير"
+    "galleryTitle": "كواليس التصوير",
+    "filter": "تصفية حسب النوع",
+    "all": "الكل",
+    "close": "إغلاق",
+    "client": "العميل",
+    "visit": "زيارة المشروع",
+    "categories": {
+      "campaign": "حملة",
+      "video": "فيديو",
+      "case-study": "دراسة حالة",
+      "client-logo": "عميل"
+    },
+    "caseStudy": {
+      "goal": "الهدف",
+      "done": "ما قمنا به",
+      "result": "النتيجة"
+    }
   },
   "about": {
     "title": "من نحن",
