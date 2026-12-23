@@ -1,0 +1,107 @@
+{
+  "currency": "USD",
+  "lastConfirmed": "December 2026",
+  "packages": [
+    {
+      "id": "growth",
+      "name": { "ar": "باقة النمو", "en": "Growth" },
+      "positioning": {
+        "ar": "حضور ثابت ومتوازن لعلامتك",
+        "en": "Steady, balanced presence"
+      },
+      "price": 549,
+      "listPrice": 780,
+      "features": {
+        "postsAndStories": 24,
+        "reels": 10,
+        "carousels": 2,
+        "cinematicVideos": 1,
+        "platformsManaged": 2,
+        "includes": { "ar": "موديلان", "en": "2 models" }
+      }
+    },
+    {
+      "id": "cinematic-studio",
+      "name": { "ar": "الاستوديو السينمائي", "en": "Cinematic Studio" },
+      "positioning": {
+        "ar": "سرد بصري بفيديوهات سينمائية",
+        "en": "Visual storytelling with cinematic videos"
+      },
+      "price": 799,
+      "listPrice": 1258,
+      "features": {
+        "postsAndStories": 24,
+        "reels": 10,
+        "carousels": 2,
+        "cinematicVideos": 6,
+        "platformsManaged": 2,
+        "includes": { "ar": "موديلان", "en": "2 models" }
+      }
+    },
+    {
+      "id": "professional",
+      "name": { "ar": "الباقة الاحترافية", "en": "Professional" },
+      "positioning": {
+        "ar": "نمو متكامل وتنوع في المحتوى",
+        "en": "Full growth and content variety"
+      },
+      "price": 1249,
+      "listPrice": 1790,
+      "features": {
+        "postsAndStories": 32,
+        "reels": 10,
+        "carousels": 4,
+        "cinematicVideos": 4,
+        "platformsManaged": 3,
+        "includes": {
+          "ar": "موديلان وموقع تصوير، وردود أساسية على التعليقات",
+          "en": "2 models and a shooting location, basic community replies"
+        }
+      }
+    }
+  ],
+  "addons": [
+    { "id": "post",     "name": { "ar": "بوست", "en": "Post" }, "price": 15, "priceTo": null },
+    { "id": "carousel", "name": { "ar": "كاروسيل", "en": "Carousel" }, "price": 20, "priceTo": 25 },
+    { "id": "stories",  "name": { "ar": "ستوري وهيلايت", "en": "Stories and highlights" }, "price": 5, "priceTo": null },
+    { "id": "short-video", "name": { "ar": "فيديو قصير", "en": "Short video" }, "price": 90, "priceTo": null },
+    { "id": "cinematic-video", "name": { "ar": "فيديو سينمائي", "en": "Cinematic video" }, "price": 110, "priceTo": 130 },
+    { "id": "brand-identity", "name": { "ar": "هوية بصرية", "en": "Brand identity" }, "price": 400, "priceTo": 700 }
+  ],
+  "photoshoot": {
+    "price": 289,
+    "unit": { "ar": "اليوم", "en": "per day" },
+    "description": {
+      "ar": "يوم تصوير مخطط لعلامات الملابس وغيرها: 36 صورة معدلة (30 صورة فردية — 10 لكل موديل من 3 موديلات و9 إطلالات — و6 صور جماعية للحملة)، و3 ريلز قصيرة (فيديو 10–15 ثانية لكل موديل)، مع 3 موديلات ومصور محترف وموقع تصوير لجلسة مدتها 4 ساعات.",
+      "en": "A planned shoot day for clothing brands and others: 36 retouched photos (30 individual shots — 10 per model across 3 models and 9 outfits — plus 6 group campaign shots), 3 short reels (one 10–15 second video per model), with 3 models, a professional photographer and a shooting location for a 4-hour session."
+    }
+  },
+  "websites": [
+    { "id": "landing",  "name": { "ar": "صفحة هبوط أو تعريفية (1–5 صفحات)", "en": "Landing or intro page (1–5 pages)" }, "price": 200, "priceFrom": false },
+    { "id": "company",  "name": { "ar": "موقع شركة (5–15 صفحة)", "en": "Company website (5–15 pages)" }, "price": 650, "priceFrom": false },
+    { "id": "store",    "name": { "ar": "متجر إلكتروني", "en": "Online store" }, "price": 770, "priceFrom": true },
+    { "id": "custom-app", "name": { "ar": "تطبيق ويب أو موبايل مخصص", "en": "Custom web or mobile app" }, "price": 2000, "priceFrom": true }
+  ],
+  "policy": [
+    {
+      "ar": "العملة: جميع الأسعار بالدولار الأمريكي (أو ما يعادله بسعر اليوم).",
+      "en": "Currency: all prices are in US dollars (or the equivalent at the day's rate)."
+    },
+    {
+      "ar": "بندان منفصلان: كل عرض سعر يوضح فيه رسوم خدمتنا وتكلفة التصوير.",
+      "en": "Two separate lines: every quote shows our service fee and the video filming cost."
+    },
+    {
+      "ar": "الالتزام: نوصي بالاشتراك من 3 إلى 6 أشهر.",
+      "en": "Commitment: we recommend 3 to 6 months."
+    },
+    {
+      "ar": "المرونة: امزج الخدمات أو خصص باقة حسب احتياجك.",
+      "en": "Flexibility: mix services, or tailor a package."
+    },
+    {
+      "ar": "الخدمات فقط: الممثلون الإضافيون والضيوف ومواقع التصوير تتفق عليها منفصلة وبموافقتك.",
+      "en": "Services only: extra actors, guests and filming locations are agreed separately, with your approval."
+    }
+  ]
+}

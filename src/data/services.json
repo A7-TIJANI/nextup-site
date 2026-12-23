@@ -1,0 +1,92 @@
+[
+  {
+    "id": "planning",
+    "icon": "calendar",
+    "name": { "ar": "التخطيط وإدارة الصفحات", "en": "Content Planning & Page Management" },
+    "short": {
+      "ar": "خطة محتوى شهرية وإدارة كاملة لصفحاتك: ننشر ونتابع ونحلل.",
+      "en": "A monthly content plan and full page management: we publish, monitor and analyze."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "cinematic",
+    "icon": "clapper",
+    "name": { "ar": "الفيديو السينمائي", "en": "Cinematic Videos" },
+    "short": {
+      "ar": "فيديوهات بجودة سينمائية تحكي قصة علامتك من أول لقطة.",
+      "en": "Cinematic-quality videos that tell your brand's story from the first frame."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "reels",
+    "icon": "play",
+    "name": { "ar": "الريلز والفيديو القصير", "en": "Reels & Short-Form Video" },
+    "short": {
+      "ar": "ريلز سريعة الإيقاع مصممة للمشاركة والانتشار.",
+      "en": "Fast-paced reels designed for sharing and reach."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "ads",
+    "icon": "target",
+    "name": { "ar": "الإعلانات الممولة", "en": "Paid Advertising" },
+    "short": {
+      "ar": "حملات ممولة مدروسة توصل محتواك إلى الجمهور المناسب.",
+      "en": "Planned paid campaigns that put your content in front of the right audience."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "design",
+    "icon": "pen",
+    "name": { "ar": "التصميم", "en": "Design" },
+    "short": {
+      "ar": "تصاميم بوستات وكاروسيل وهويات بصرية متسقة.",
+      "en": "Post and carousel designs with a consistent visual identity."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "photoshoot",
+    "icon": "camera",
+    "name": { "ar": "أيام التصوير الفوتوغرافي", "en": "Photoshoot Days" },
+    "short": {
+      "ar": "جلسات تصوير مخصصة لعلامتك بإعدادات احترافية كاملة.",
+      "en": "Dedicated brand photoshoots with a full professional setup."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "series",
+    "icon": "film",
+    "name": { "ar": "الحلقات والبرامج", "en": "Branded Series" },
+    "short": {
+      "ar": "برامج وحلقات بعلامتك التجارية. تواصل معنا للتفاصيل.",
+      "en": "Branded shows and episodes. Contact us for details."
+    },
+    "quoteOnly": true
+  },
+  {
+    "id": "identity",
+    "icon": "fingerprint",
+    "name": { "ar": "الهوية البصرية", "en": "Brand Identity" },
+    "short": {
+      "ar": "هوية كاملة تعرف بها علامتك في كل منصة.",
+      "en": "A complete identity that makes your brand recognizable on every platform."
+    },
+    "quoteOnly": false
+  },
+  {
+    "id": "web",
+    "icon": "globe",
+    "name": { "ar": "مواقع وتطبيقات", "en": "Websites & Apps" },
+    "short": {
+      "ar": "مواقع ومتاجر وتطبيقات تناسب أهدافك. تواصل معنا للتفاصيل.",
+      "en": "Websites, stores and apps built around your goals. Contact us for details."
+    },
+    "quoteOnly": true
+  }
+]

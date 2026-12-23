@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "home": {
+      "title": "Next Up | Social Media Content & Video Production",
+      "description": "Next Up plans, shoots, designs and publishes content for brands: cinematic videos, Reels, design and page management."
+    },
+    "services": {
+      "title": "Services & Pricing | Next Up Content Packages",
+      "description": "Monthly content packages from $549 plus one-off services: reels, cinematic video, design, paid ads, photoshoots, brand identity and websites. Prices in USD."
+    },
+    "work": {
+      "title": "Our Work | Next Up Content & Video Portfolio",
+      "description": "Explore Next Up's projects: cinematic videos, Reels, social media campaigns and design for brands."
+    },
+    "about": {
+      "title": "About Next Up | Sudanese Media & Content Team",
+      "description": "Founded in 2025, Next Up is a Sudanese media and content-production team that helps brands plan, shoot, design and publish professional content."
+    },
+    "contact": {
+      "title": "Contact Next Up | Get a Quote",
+      "description": "Tell us about your brand and what you need. Reach Next Up through the form or WhatsApp and we'll get back to you with the next step."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services & Pricing",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "common": {
+    "getQuote": "Get a quote",
+    "seeDetails": "See details",
+    "seeServicesAndPricing": "See services and pricing",
+    "sendMessage": "Send message",
+    "perMonth": "per month",
+    "choosePackage": "Choose this package",
+    "contactForDetails": "Contact us",
+    "brandSentence": "Content with a plan. Videos with a story.",
+    "underOneRoof": "Everything your content needs, under one roof",
+    "zeroChasing": "One team. One point of contact. Zero chasing."
+  },
+  "home": {
+    "heroTitle": "We turn your brand into content people watch.",
+    "packagesTeaser": "Monthly packages to manage your brand's presence",
+    "whyTitle": "Why Next Up?",
+    "whyPoints": [
+      "Plan first: content built on strategy, not chance.",
+      "Cinematic quality in every video we produce.",
+      "One team start to finish: shooting, editing, design and publishing.",
+      "Clear pricing in USD, with no hidden costs."
+    ],
+    "howTitle": "How we work",
+    "howSteps": [
+      { "title": "Brief", "text": "We listen to your goals, brand and audience." },
+      { "title": "Plan", "text": "We build a clear monthly content plan." },
+      { "title": "Shoot", "text": "We prepare and shoot with a professional setup." },
+      { "title": "Edit & design", "text": "We turn raw footage into content ready to publish." },
+      { "title": "Publish & report", "text": "We publish, track performance and send a monthly report." }
+    ],
+    "workPreviewTitle": "From our work",
+    "ctaTitle": "Ready to start?"
+  },
+  "work": {
+    "title": "Our work",
+    "subtitle": "A few projects we are proud of.",
+    "empty": "Our first projects are on their way. Follow us to see them first.",
+    "followInstagram": "Follow us on Instagram",
+    "followTiktok": "Follow us on TikTok",
+    "galleryTitle": "Behind the scenes"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "Next Up Media is a Sudanese media and content-production team founded in 2025 by Ali Saif, Amr Saif and Al-Hasan Abdelgawi.",
+    "storyTitle": "Our story",
+    "story": "We started with a simple idea: a brand owner doesn't need separate teams for planning, shooting, design and publishing — one team should handle it all. That's where our slogan comes from: everything your content needs, under one roof.",
+    "differenceTitle": "What makes our content different?",
+    "differencePoints": [
+      "We start with the plan before the camera: every video and post has a clear reason.",
+      "We combine story and cinematic quality — we don't choose one over the other.",
+      "Full transparency in pricing and reporting."
+    ],
+    "missionTitle": "Our mission",
+    "mission": "To develop content creation and media and advertising production, with purely Sudanese hands.",
+    "valuesTitle": "Our values",
+    "values": ["Excellence", "Integrity", "Innovation", "Consistency"],
+    "founders": "Founders: Ali Saif, Amr Saif, Al-Hasan Abdelgawi."
+  },
+  "contact": {
+    "title": "Let's talk about your content",
+    "name": "Name",
+    "phone": "Phone or WhatsApp",
+    "email": "Email",
+    "company": "Company or brand",
+    "package": "Package",
+    "packageOptions": ["Growth", "Cinematic Studio", "Professional", "Custom", "Not sure"],
+    "services": "Services you need",
+    "message": "Your message",
+    "consent": "By sending this form you agree to the privacy policy.",
+    "privacyLink": "Privacy Policy",
+    "success": "Thank you. We received your message and will reply soon.",
+    "error": "The message could not be sent. Please try again or reach us on WhatsApp.",
+    "whatsappPrefill": "Hi Next Up, I'd like to ask about your services.",
+    "altEmail": "Or email us directly"
+  },
+  "footer": {
+    "tagline": "Content with a plan. Videos with a story.",
+    "privacy": "Privacy Policy",
+    "copyright": "© 2026 Next Up Media. All rights reserved."
+  },
+  "services": {
+    "title": "Services & Pricing",
+    "intro": "Everything your content needs under one roof: nine services and monthly packages at published USD prices.",
+    "packagesTitle": "Monthly packages",
+    "addonsTitle": "One-time services",
+    "photoshootTitle": "Photoshoot day",
+    "websitesTitle": "Websites & apps",
+    "policyTitle": "Pricing policy",
+    "features": {
+      "postsAndStories": "posts and stories",
+      "reels": "reels",
+      "carousels": "carousels",
+      "cinematicVideos": "cinematic videos",
+      "platformsManaged": "platforms managed",
+      "includes": "includes"
+    },
+    "from": "from",
+    "lastConfirmed": "Prices last confirmed"
+  }
+}
