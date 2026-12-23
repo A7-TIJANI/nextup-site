@@ -19,6 +19,10 @@
     "contact": {
       "title": "Contact Next Up | Get a Quote",
       "description": "Tell us about your brand and what you need. Reach Next Up through the form or WhatsApp and we'll get back to you with the next step."
+    },
+    "privacy": {
+      "title": "Privacy Policy | Next Up",
+      "description": "Privacy policy for the Next Up website."
     }
   },
   "a11y": {
@@ -133,7 +137,14 @@
     "success": "Thank you. We received your message and will reply soon.",
     "error": "The message could not be sent. Please try again or reach us on WhatsApp.",
     "whatsappPrefill": "Hi Next Up, I'd like to ask about your services.",
-    "altEmail": "Or email us directly"
+    "altEmail": "Or email us directly",
+    "optional": "optional",
+    "submitting": "Sending…",
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidPhone": "Enter a valid phone number.",
+    "comingSoon": "The contact form is being set up. For now, reach us on WhatsApp or by email.",
+    "direct": "Reach us directly"
   },
   "footer": {
     "playbook": "Download our playbook",
@@ -164,5 +175,9 @@
     "price": "Price",
     "service": "Service",
     "includedTitle": "What's in the package"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "body": "We are preparing our privacy policy and will publish it here soon. For any question about your data, email us."
   }
 }

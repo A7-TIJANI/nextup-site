@@ -116,6 +116,7 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
+  font-family: inherit;
   font-size: 1rem;
 }
 .btn-primary { background: var(--lime-light); color: var(--navy-900); }

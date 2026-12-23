@@ -1,0 +1,18 @@
+---
+// Placeholder until management's text passes legal review. noindex and left out of the sitemap.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { languages, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={t(lang, 'meta.privacy.title')} description={t(lang, 'meta.privacy.description')} noindex>
+  <div class="container section">
+    <h1>{t(lang, 'privacy.title')}</h1>
+    <p>{t(lang, 'privacy.body')}</p>
+    <p><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p>
+  </div>
+</Base>
