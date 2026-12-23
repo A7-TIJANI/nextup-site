@@ -6,7 +6,7 @@
     },
     "services": {
       "title": "Services & Pricing | Next Up Content Packages",
-      "description": "Monthly content packages from $549 plus one-off services: reels, cinematic video, design, paid ads, photoshoots, brand identity and websites. Prices in USD."
+      "description": "Monthly content packages from {price} plus one-off services: reels, cinematic video, design, paid ads, photoshoots, brand identity and websites. Prices in USD."
     },
     "work": {
       "title": "Our Work | Next Up Content & Video Portfolio",
@@ -71,7 +71,7 @@
   },
   "about": {
     "title": "About us",
-    "intro": "Next Up Media is a Sudanese media and content-production team founded in 2025 by Ali Saif, Amr Saif and Al-Hasan Abdelgawi.",
+    "intro": "Next Up is a Sudanese media and content-production team founded in 2025 by Ali Saif, Amr Saif and Al-Hasan Abdelgawi.",
     "storyTitle": "Our story",
     "story": "We started with a simple idea: a brand owner doesn't need separate teams for planning, shooting, design and publishing — one team should handle it all. That's where our slogan comes from: everything your content needs, under one roof.",
     "differenceTitle": "What makes our content different?",
@@ -106,7 +106,7 @@
   "footer": {
     "tagline": "Content with a plan. Videos with a story.",
     "privacy": "Privacy Policy",
-    "copyright": "© 2026 Next Up Media. All rights reserved."
+    "copyright": "© 2026 Next Up. All rights reserved."
   },
   "services": {
     "title": "Services & Pricing",
@@ -125,6 +125,7 @@
       "includes": "includes"
     },
     "from": "from",
+    "range": "{from}–{to}",
     "lastConfirmed": "Prices last confirmed"
   }
 }

@@ -1,5 +1,5 @@
 /* ============================================================
-   Next Up Media — design tokens & global styles
+   Next Up — design tokens & global styles
    Dark navy gradient theme. All directional properties use
    CSS logical properties so one stylesheet serves LTR + RTL.
    ============================================================ */
@@ -54,7 +54,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg-gradient) fixed;
+  background: var(--navy-900) var(--bg-gradient);
   color: var(--white);
   font-family: var(--font-en);
   line-height: 1.65;
@@ -128,5 +128,5 @@ img { max-width: 100%; height: auto; display: block; }
    The official pattern asset goes in src/assets/pattern/ when supplied;
    until then a subtle inline SVG data-URI keeps the look. */
 .pattern-bg {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M18 14 L54 36 L18 58 Z' fill='none' stroke='%2332a3a7' stroke-opacity='0.10' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M18 14 L54 36 L18 58 Z' fill='none' stroke='%2332a3a7' stroke-opacity='0.10' stroke-width='2'/%3E%3C/svg%3E"), var(--bg-gradient);
 }

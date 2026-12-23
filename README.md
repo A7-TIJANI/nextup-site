@@ -1,6 +1,6 @@
-# Next Up Media website
+# Next Up website
 
-Bilingual (Arabic default / English) brochure site for Next Up Media — Sudanese media
+Bilingual (Arabic default / English) brochure site for Next Up — Sudanese media
 and content-production team, founded 2025.
 
 - **Stack:** Astro (static), plain CSS with logical properties (RTL), no backend.
@@ -45,5 +45,5 @@ Each batch is a branch + PR against `main`. Keep commits small and conventional:
 - [ ] `PUBLIC_ALLOW_INDEXING=true`
 - [ ] Form endpoint in `.env` (Privacy Policy text must exist before enabling the form)
 - [ ] Team approves Arabic (MSA rewrite) + English copy and all prices
-- [ ] Logo SVGs in `src/assets/logo/` (all 9 versions + MEDIA lockup)
+- [ ] Logo SVGs in `src/assets/logo/` (all 9 versions + pattern)
 - [ ] Original photos for gallery/About
