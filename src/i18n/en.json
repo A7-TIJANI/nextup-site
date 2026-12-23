@@ -180,5 +180,10 @@
   "privacy": {
     "title": "Privacy Policy",
     "body": "We are preparing our privacy policy and will publish it here soon. For any question about your data, email us."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn't exist or has moved.",
+    "home": "Back to the home page"
   }
 }

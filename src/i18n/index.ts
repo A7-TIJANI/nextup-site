@@ -50,7 +50,10 @@ export function otherLang(lang: Lang): Lang {
 }
 
 export function togglePath(lang: Lang, path: string): string {
-  return path.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLang(lang)}`);
+  const prefix = /^\/(ar|en)(?=\/|$)/;
+  // Pages without a language prefix (404) switch to the other home page.
+  if (!prefix.test(path)) return `/${otherLang(lang)}/`;
+  return path.replace(prefix, `/${otherLang(lang)}`);
 }
 
 /** "2026-12" -> "December 2026" / "ديسمبر 2026" (Western digits in both). */
