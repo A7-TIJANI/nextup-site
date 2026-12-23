@@ -1,0 +1,17 @@
+---
+// TEMPORARY wordmark until the official logo SVGs arrive (context.md section 3).
+// Replace the markup here and every logo on the site updates.
+import { site } from '../data/site';
+import type { Lang } from '../i18n';
+const { lang, large = false } = Astro.props as { lang: Lang; large?: boolean };
+---
+<span class:list={['logo', { 'logo-large': large }]}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" /></svg>
+  <span>{lang === 'ar' ? site.nameAr : site.name}</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 700; font-size: 1.35rem; color: var(--white); white-space: nowrap; }
+  .logo svg { width: 1em; height: 1em; fill: var(--lime); }
+  .logo-large { font-size: clamp(2.5rem, 9vw, 5rem); transform: rotate(-8deg); }
+</style>

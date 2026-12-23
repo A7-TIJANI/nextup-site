@@ -21,6 +21,7 @@
       "description": "Tell us about your brand and what you need. Reach Next Up through the form or WhatsApp and we'll get back to you with the next step."
     }
   },
+  "a11y": {"skip": "Skip to content", "menu": "Menu", "mainNav": "Main"},
   "nav": {
     "home": "Home",
     "services": "Services & Pricing",
@@ -104,6 +105,7 @@
     "altEmail": "Or email us directly"
   },
   "footer": {
+    "playbook": "Download our playbook",
     "tagline": "Content with a plan. Videos with a story.",
     "privacy": "Privacy Policy",
     "copyright": "© 2026 Next Up. All rights reserved."
