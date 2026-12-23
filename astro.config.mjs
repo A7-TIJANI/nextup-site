@@ -1,0 +1,25 @@
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+// TODO(domain): replace the placeholder site URL when the real domain exists.
+// Until then the free preview subdomain is used and indexing is disabled
+// via PUBLIC_ALLOW_INDEXING=false (see .env.example).
+export default defineConfig({
+  site: 'https://nextup-media.example',
+  trailingSlash: 'always',
+  i18n: {
+    defaultLocale: 'ar',
+    locales: ['ar', 'en'],
+    routing: { prefixDefaultLocale: true },
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'ar',
+        locales: { ar: 'ar', en: 'en' },
+      },
+      // Privacy placeholder stays out of the sitemap until its text exists.
+      filter: (page) => !page.includes('/privacy'),
+    }),
+  ],
+});

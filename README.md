@@ -1,0 +1,49 @@
+# Next Up Media website
+
+Bilingual (Arabic default / English) brochure site for Next Up Media — Sudanese media
+and content-production team, founded 2025.
+
+- **Stack:** Astro (static), plain CSS with logical properties (RTL), no backend.
+- **Routing:** `/ar/...` and `/en/...`, `/` redirects to `/ar/`.
+- **Content:** all copy in `src/i18n/*.json`, all prices in `src/data/pricing.json`.
+  Never hard-code text or numbers in components.
+- **Design tokens:** `src/styles/global.css` (`--navy-*`, `--blue`, `--teal`, `--lime*`).
+- **Fonts:** self-hosted via Fontsource (Tajawal, Montserrat, Bebas Neue).
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env   # fill in PUBLIC_FORM_ENDPOINT when the team provides it
+npm run dev
+```
+
+## Git workflow — one branch per batch
+
+Each batch is a branch + PR against `main`. Keep commits small and conventional:
+
+| Branch | Content |
+|---|---|
+| `chore/project-scaffold` | Project setup, config, robots, favicon |
+| `feat/design-system` | Tokens, global CSS, Base layout, fonts |
+| `feat/content-data-i18n` | site.ts, pricing.json, services.json, i18n JSON + helpers |
+| `feat/layout-header-footer` | Header, nav, language toggle, footer |
+| `feat/home-page` | Home sections |
+| `feat/services-pricing-page` | Services & pricing UI |
+| `feat/work-page-empty-state` | Work page with empty state |
+| `feat/about-page` | About copy (draft until team approves) |
+| `feat/contact-form` | Form + WhatsApp (behind env flag) |
+| `feat/privacy-placeholder` | noindex privacy placeholders — unblocks the form |
+| `feat/seo-structured-data` | SEO component, hreflang, JSON-LD |
+| `feat/og-images-social` | OG images, social meta |
+| `chore/a11y-performance` | Accessibility + Lighthouse pass, 404 |
+| `chore/deploy-config` | Hosting config, noindex flag wiring |
+
+## Before launch checklist
+
+- [ ] Real domain in `astro.config.mjs` + `public/robots.txt` + `src/data/site.ts`
+- [ ] `PUBLIC_ALLOW_INDEXING=true`
+- [ ] Form endpoint in `.env` (Privacy Policy text must exist before enabling the form)
+- [ ] Team approves Arabic (MSA rewrite) + English copy and all prices
+- [ ] Logo SVGs in `src/assets/logo/` (all 9 versions + MEDIA lockup)
+- [ ] Original photos for gallery/About
