@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import works from '../../data/works.json';
+import gallery from '../../data/gallery.json';
+import { site } from '../../data/site';
+import { asset } from '../../lib/images';
+import { languages, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+// The grid with filter, lightbox and video facade comes when real works exist.
+const items = works as { id: string; title: Record<Lang, string> }[];
+const photos = gallery as { src: string; alt: Record<Lang, string> }[];
+---
+<Base lang={lang} title={t(lang, 'meta.work.title')} description={t(lang, 'meta.work.description')}>
+  <div class="container section">
+    <h1>{t(lang, 'work.title')}</h1>
+
+    {items.length ? (
+      <>
+        <p class="lead">{t(lang, 'work.subtitle')}</p>
+        <ul class="grid">{items.map((work) => <li class="card"><h2>{work.title[lang]}</h2></li>)}</ul>
+      </>
+    ) : (
+      <div class="card empty">
+        <p class="lead">{t(lang, 'work.empty')}</p>
+        <div class="actions">
+          <a class="btn btn-outline" href={site.instagram} rel="noopener" target="_blank">{t(lang, 'work.followInstagram')}</a>
+          <a class="btn btn-outline" href={site.tiktok} rel="noopener" target="_blank">{t(lang, 'work.followTiktok')}</a>
+        </div>
+      </div>
+    )}
+
+    {photos.length > 0 && (
+      <section>
+        <h2>{t(lang, 'work.galleryTitle')}</h2>
+        <ul class="grid">
+          {photos.map((photo) => (
+            <li><Image src={asset(photo.src)} alt={photo.alt[lang]} widths={[360, 720]} sizes="(max-width: 40rem) 100vw, 24rem" /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .lead { font-size: 1.2rem; }
+  .empty { text-align: center; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+  section { margin-block-start: var(--space-16); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .grid img { width: 100%; border-radius: var(--radius-md); }
+</style>

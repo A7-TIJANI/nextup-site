@@ -18,6 +18,12 @@ cp .env.example .env   # fill in PUBLIC_FORM_ENDPOINT when the team provides it
 npm run dev
 ```
 
+## Adding photos
+
+- About: put the file in `src/assets/about/`, then set `aboutPhoto` in `src/data/site.ts`.
+- Gallery: put files in `src/assets/gallery/`, then list them in `src/data/gallery.json`:
+  `[{ "src": "src/assets/gallery/one.jpg", "alt": { "ar": "…", "en": "…" } }]`
+
 ## Git workflow — one branch per batch
 
 Each batch is a branch + PR against `main`. Keep commits small and conventional:
