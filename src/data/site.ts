@@ -20,6 +20,7 @@ export const site = {
   playbookUrl: '' as string,
 
   // About page group photo. Empty = triangle-pattern placeholder.
+  // Put the file in src/assets/ and write its path, e.g. 'src/assets/about/team.jpg'.
   aboutPhoto: '' as string,
 } as const;
 
