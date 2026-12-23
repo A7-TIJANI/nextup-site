@@ -2,10 +2,8 @@
 // Changing a contact detail = one edit here.
 
 export const site = {
-  // TODO(team): confirm the official name — "Next Up" or "Next Up Media" (context.md Q7).
-  name: 'Next Up Media',
-  nameAr: 'نكست أب ميديا',
-  alternateNames: ['Next Up', 'نكست أب'],
+  name: 'Next Up',
+  nameAr: 'نكست أب',
   founded: 2025,
   founders: ['Ali Saif', 'Amr Saif', 'Al-Hasan Abdelgawi'],
 
@@ -17,9 +15,12 @@ export const site = {
   // TODO(domain): replace with the real domain when it exists.
   domain: 'https://nextup-media.example',
 
-  // Playbook PDF download stays hidden until the team supplies the file
-  // and confirms its prices match the site (context.md section 6).
-  showPlaybook: false,
+  // Playbook download button renders only when this is not empty.
+  // Turn it on only when the playbook's prices match the site.
+  playbookUrl: '' as string,
+
+  // About page group photo. Empty = triangle-pattern placeholder.
+  aboutPhoto: '' as string,
 } as const;
 
 export const whatsappLink = (message: string) =>
