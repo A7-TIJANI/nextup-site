@@ -12,9 +12,6 @@ export const site = {
   tiktok: 'https://tiktok.com/@nextup_media_',
   whatsappNumber: '201147529412', // international format, no "+"
 
-  // TODO(domain): replace with the real domain when it exists.
-  domain: 'https://nextup-media.example',
-
   // Playbook download button renders only when this is not empty.
   // Turn it on only when the playbook's prices match the site.
   playbookUrl: '' as string,

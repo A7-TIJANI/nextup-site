@@ -12,6 +12,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import SEO from '../components/SEO.astro';
 
 interface Props {
   lang: 'ar' | 'en';
@@ -22,7 +23,6 @@ interface Props {
 
 const { lang, title, description, noindex = false } = Astro.props;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
-const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
 ---
 
 <!doctype html>
@@ -30,10 +30,11 @@ const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {(noindex || !allowIndexing) && <meta name="robots" content="noindex" />}
+    <SEO lang={lang} title={title} description={description} noindex={noindex} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0c2e45" />
     <!-- Analytics slot: add Cloudflare Web Analytics or Plausible here later (context.md section 17) -->
     <slot name="head" />
   </head>

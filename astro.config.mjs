@@ -18,8 +18,8 @@ export default defineConfig({
         defaultLocale: 'ar',
         locales: { ar: 'ar', en: 'en' },
       },
-      // Privacy placeholder stays out of the sitemap until its text exists.
-      filter: (page) => !page.includes('/privacy'),
+      // Leave out the "/" redirect and the privacy placeholder.
+      filter: (page) => new URL(page).pathname !== '/' && !page.includes('/privacy'),
     }),
   ],
 });
