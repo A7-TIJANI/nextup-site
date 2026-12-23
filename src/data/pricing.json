@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "lastConfirmed": "December 2026",
+  "lastConfirmed": "2026-12",
   "packages": [
     {
       "id": "growth",
@@ -70,7 +70,7 @@
   ],
   "photoshoot": {
     "price": 289,
-    "unit": { "ar": "اليوم", "en": "per day" },
+    "unit": { "ar": "لليوم", "en": "per day" },
     "description": {
       "ar": "يوم تصوير مخطط لعلامات الملابس وغيرها: 36 صورة معدلة (30 صورة فردية — 10 لكل موديل من 3 موديلات و9 إطلالات — و6 صور جماعية للحملة)، و3 ريلز قصيرة (فيديو 10–15 ثانية لكل موديل)، مع 3 موديلات ومصور محترف وموقع تصوير لجلسة مدتها 4 ساعات.",
       "en": "A planned shoot day for clothing brands and others: 36 retouched photos (30 individual shots — 10 per model across 3 models and 9 outfits — plus 6 group campaign shots), 3 short reels (one 10–15 second video per model), with 3 models, a professional photographer and a shooting location for a 4-hour session."

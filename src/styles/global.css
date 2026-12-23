@@ -89,6 +89,15 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: var(--radius-sm);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Layout helpers */
 .container {
   max-width: var(--content-max);
