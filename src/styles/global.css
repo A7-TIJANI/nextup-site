@@ -1,0 +1,132 @@
+/* ============================================================
+   Next Up Media — design tokens & global styles
+   Dark navy gradient theme. All directional properties use
+   CSS logical properties so one stylesheet serves LTR + RTL.
+   ============================================================ */
+
+:root {
+  /* Brand palette — see context.md section 3 */
+  --navy-900: #0c2e45;   /* page background (darkest) */
+  --navy-800: #102f4c;   /* gradient middle */
+  --navy-700: #124971;   /* gradient lightest */
+  --blue:     #155079;   /* surfaces only — NEVER text on navy (1.65:1) */
+  --teal:     #32a3a7;   /* accent/buttons — large text & buttons only */
+  --lime:     #dae794;   /* logo lime, small accents */
+  --lime-light: #e8f49c; /* headlines & highlights */
+  --white:    #ffffff;
+
+  --bg-gradient: linear-gradient(160deg, var(--navy-700) 0%, var(--navy-800) 45%, var(--navy-900) 100%);
+
+  --font-ar: 'Tajawal', system-ui, sans-serif;
+  --font-en: 'Montserrat', system-ui, sans-serif;
+  --font-display: 'Bebas Neue', 'Montserrat', sans-serif; /* EN pull quotes & logo only */
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --content-max: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-gradient) fixed;
+  color: var(--white);
+  font-family: var(--font-en);
+  line-height: 1.65;
+  /* Arabic pages switch font + direction from <html dir> */
+}
+
+[dir='rtl'] body,
+[dir='rtl'] { font-family: var(--font-ar); }
+
+h1, h2, h3 {
+  font-family: var(--font-en);
+  line-height: 1.2;
+  margin-block: 0 var(--space-4);
+}
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { font-family: var(--font-ar); }
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--lime-light); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); color: var(--lime-light); }
+h3 { font-size: 1.25rem; color: var(--white); }
+
+p { margin-block: 0 var(--space-4); }
+
+a { color: var(--lime-light); }
+a:hover { color: var(--lime); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Visible focus for keyboard users (accessibility, context.md section 14) */
+:focus-visible {
+  outline: 3px solid var(--lime-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Layout helpers */
+.container {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.section { padding-block: var(--space-16); }
+
+/* Buttons — button text is navy on lime/teal (contrast rule) */
+.btn {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn-primary { background: var(--lime-light); color: var(--navy-900); }
+.btn-primary:hover { background: var(--lime); color: var(--navy-900); }
+.btn-accent { background: var(--teal); color: var(--navy-900); }
+.btn-accent:hover { background: var(--lime-light); color: var(--navy-900); }
+.btn-outline { border-color: var(--teal); color: var(--lime-light); background: transparent; }
+.btn-outline:hover { border-color: var(--lime-light); color: var(--white); }
+
+/* Cards — surfaces use --blue, never text (contrast rule) */
+.card {
+  background: var(--blue);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+/* Triangle pattern background texture (context.md section 3).
+   The official pattern asset goes in src/assets/pattern/ when supplied;
+   until then a subtle inline SVG data-URI keeps the look. */
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M18 14 L54 36 L18 58 Z' fill='none' stroke='%2332a3a7' stroke-opacity='0.10' stroke-width='2'/%3E%3C/svg%3E");
+}
