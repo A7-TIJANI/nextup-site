@@ -1,0 +1,24 @@
+---
+// Static hosts serve this one file for any unknown address, so it shows both languages.
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+---
+<Base lang="ar" title={`${t('ar', 'notFound.title')} | Page not found`} description={t('ar', 'notFound.text')} noindex>
+  <div class="container section">
+    <h1>{t('ar', 'notFound.title')}</h1>
+    <p>{t('ar', 'notFound.text')}</p>
+    <p><a class="btn btn-primary" href="/ar/">{t('ar', 'notFound.home')}</a></p>
+
+    <div lang="en" dir="ltr" class="en">
+      <h2>{t('en', 'notFound.title')}</h2>
+      <p>{t('en', 'notFound.text')}</p>
+      <p><a class="btn btn-outline" href="/en/">{t('en', 'notFound.home')}</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .section { text-align: center; }
+  .en { margin-block-start: var(--space-12); font-family: var(--font-en); }
+  .en h2 { font-family: var(--font-en); }
+</style>
