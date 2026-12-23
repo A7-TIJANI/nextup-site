@@ -47,7 +47,8 @@ Each batch is a branch + PR against `main`. Keep commits small and conventional:
 
 ## Before launch checklist
 
-- [ ] Real domain in `astro.config.mjs` + `public/robots.txt` + `src/data/site.ts`
+- [ ] Real domain in `astro.config.mjs` (`site`)
+- [ ] Replace the temporary `public/og-*.jpg` and icons once the real logo arrives
 - [ ] `PUBLIC_ALLOW_INDEXING=true`
 - [ ] Form endpoint in `.env` (Privacy Policy text must exist before enabling the form)
 - [ ] Team approves Arabic (MSA rewrite) + English copy and all prices

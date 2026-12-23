@@ -1,0 +1,94 @@
+---
+// Every SEO tag lives here: title, description, canonical, hreflang,
+// social sharing tags and structured data (context.md section 10).
+import { site } from '../data/site';
+import { languages, t, otherLang, togglePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { lang, title, description, noindex = false } = Astro.props;
+const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
+
+const path = Astro.url.pathname;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const pathIn = (l: Lang) => (l === lang ? path : togglePath(lang, path));
+const locales: Record<Lang, string> = { ar: 'ar_AR', en: 'en_US' };
+const image = abs(`/og-${lang}.jpg`);
+
+const orgId = abs('/#organization');
+const graph: object[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.name,
+    alternateName: site.nameAr,
+    url: abs('/ar/'),
+    logo: abs('/icon-512.png'),
+    email: site.email,
+    foundingDate: String(site.founded),
+    founder: site.founders.map((name) => ({ '@type': 'Person', name })),
+    sameAs: [site.instagram, site.tiktok],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: `+${site.whatsappNumber}`,
+      availableLanguage: ['ar', 'en'],
+    },
+  },
+];
+
+// "/ar/" -> [] and "/ar/services/" -> ["services"]
+const page = path.split('/').filter(Boolean).slice(1)[0];
+if (!page) {
+  graph.push({
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    url: abs(path),
+    name: lang === 'ar' ? site.nameAr : site.name,
+    inLanguage: lang,
+    publisher: { '@id': orgId },
+  });
+} else if (!noindex) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t(lang, 'nav.home'), item: abs(`/${lang}/`) },
+      { '@type': 'ListItem', position: 2, name: t(lang, `nav.${page}`), item: abs(path) },
+    ],
+  });
+}
+// Offer markup for the packages is left out until the team confirms the prices.
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{(noindex || !allowIndexing) && <meta name="robots" content="noindex" />}
+
+{!noindex && (
+  <>
+    <link rel="canonical" href={abs(path)} />
+    {languages.map((l) => <link rel="alternate" hreflang={l} href={abs(pathIn(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(pathIn('ar'))} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={lang === 'ar' ? site.nameAr : site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locales[lang]} />
+    <meta property="og:locale:alternate" content={locales[otherLang(lang)]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </>
+)}
