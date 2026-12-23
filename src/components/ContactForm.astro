@@ -1,0 +1,152 @@
+---
+import services from '../data/services.json';
+import pricing from '../data/pricing.json';
+import { whatsappLink } from '../data/site';
+import { t, tList, type Lang } from '../i18n';
+const { lang, endpoint } = Astro.props as { lang: Lang; endpoint: string };
+
+// Values are sent in English so the team's inbox reads the same for both languages.
+const extra = tList<string>(lang, 'contact.packageOptions').slice(pricing.packages.length);
+const packageOptions = [
+  ...pricing.packages.map((p) => ({ id: p.id, value: p.name.en, label: p.name[lang] })),
+  { id: 'custom', value: 'Custom', label: extra[0] },
+  { id: 'not-sure', value: 'Not sure', label: extra[1] },
+];
+const fields = [
+  { name: 'name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'phone', type: 'tel', autocomplete: 'tel', required: true },
+  { name: 'email', type: 'email', autocomplete: 'email', required: false },
+  { name: 'company', type: 'text', autocomplete: 'organization', required: false },
+];
+---
+<form
+  id="contact-form"
+  action={endpoint || undefined}
+  method="post"
+  data-required={t(lang, 'contact.required')}
+  data-email={t(lang, 'contact.invalidEmail')}
+  data-phone={t(lang, 'contact.invalidPhone')}
+  data-submitting={t(lang, 'contact.submitting')}
+>
+  <input type="hidden" name="_subject" value="Next Up website: new request" />
+  <input type="hidden" name="language" value={lang} />
+  <!-- Honeypot: people never see it, spam bots fill it in. -->
+  <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  {fields.map((f) => (
+    <div class="field">
+      <label for={f.name}>{t(lang, `contact.${f.name}`)} {!f.required && <small>({t(lang, 'contact.optional')})</small>}</label>
+      <input id={f.name} name={f.name} type={f.type} autocomplete={f.autocomplete} required={f.required}
+        dir={f.type === 'tel' || f.type === 'email' ? 'ltr' : undefined} aria-describedby={`${f.name}-error`} />
+      <p class="error" id={`${f.name}-error`}></p>
+    </div>
+  ))}
+
+  <div class="field">
+    <label for="package">{t(lang, 'contact.package')}</label>
+    <select id="package" name="package">
+      {packageOptions.map((o) => <option value={o.value} data-id={o.id} selected={o.id === 'not-sure'}>{o.label}</option>)}
+    </select>
+  </div>
+
+  <fieldset>
+    <legend>{t(lang, 'contact.services')}</legend>
+    {services.map((s) => (
+      <label class="check"><input type="checkbox" name="services" value={s.name.en} data-id={s.id} /> {s.name[lang]}</label>
+    ))}
+  </fieldset>
+
+  <div class="field">
+    <label for="message">{t(lang, 'contact.message')}</label>
+    <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+    <p class="error" id="message-error"></p>
+  </div>
+
+  <p class="consent">{t(lang, 'contact.consent')} <a href={`/${lang}/privacy/`}>{t(lang, 'contact.privacyLink')}</a></p>
+  <button class="btn btn-primary" type="submit">{t(lang, 'common.sendMessage')}</button>
+
+  <p class="failed" role="alert" hidden>
+    {t(lang, 'contact.error')}
+    <a href={whatsappLink(t(lang, 'contact.whatsappPrefill'))} rel="noopener" target="_blank">WhatsApp</a>
+  </p>
+</form>
+<p id="form-success" class="card" role="status" tabindex="-1" hidden>{t(lang, 'contact.success')}</p>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const success = document.querySelector<HTMLElement>('#form-success')!;
+  const failed = form.querySelector<HTMLElement>('.failed')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const checked = [...form.querySelectorAll<Field>('[aria-describedby$="-error"]')];
+
+  // ?package=growth and ?service=web pre-select the matching fields.
+  const params = new URLSearchParams(location.search);
+  const pack = [...form.querySelectorAll('option')].find((o) => o.dataset.id === params.get('package'));
+  if (pack) pack.selected = true;
+  const wanted = params.getAll('service');
+  form.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach((box) => {
+    if (wanted.includes(box.dataset.id!)) box.checked = true;
+  });
+
+  // Error messages in the page language instead of the browser's.
+  form.noValidate = true;
+  const validate = (field: Field) => {
+    const value = field.value.trim();
+    let error = '';
+    if (field.required && !value) error = form.dataset.required!;
+    else if (field.type === 'email' && value && !field.validity.valid) error = form.dataset.email!;
+    else if (field.type === 'tel' && value && (value.match(/\d/g)?.length ?? 0) < 7) error = form.dataset.phone!;
+    document.getElementById(`${field.id}-error`)!.textContent = error;
+    field.setAttribute('aria-invalid', String(Boolean(error)));
+    return !error;
+  };
+  checked.forEach((field) =>
+    field.addEventListener('input', () => field.getAttribute('aria-invalid') === 'true' && validate(field)),
+  );
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const invalid = checked.filter((field) => !validate(field));
+    if (invalid.length) return invalid[0].focus();
+
+    failed.hidden = true;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = form.dataset.submitting!;
+    try {
+      if (!form.getAttribute('action')) throw new Error('PUBLIC_FORM_ENDPOINT is not set');
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    } catch (error) {
+      console.error(error);
+      failed.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+</script>
+
+<style>
+  .field { margin-block-end: var(--space-4); }
+  label, legend { display: block; font-weight: 700; margin-block-end: var(--space-2); }
+  small { font-weight: 400; }
+  input:not([type='checkbox']), select, textarea { width: 100%; font: inherit; color: var(--navy-900); background: var(--white); border: 2px solid var(--teal); border-radius: var(--radius-sm); padding: var(--space-3); }
+  :global([dir='rtl']) input[dir='ltr'] { text-align: right; }
+  textarea { resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--space-2) var(--space-4); }
+  .check { display: flex; align-items: center; gap: var(--space-2); font-weight: 400; margin: 0; }
+  .check input { width: 1.15rem; height: 1.15rem; accent-color: var(--teal); flex: none; }
+  .error { color: #ffc2c2; font-size: 0.9rem; margin: var(--space-1) 0 0; }
+  .error:empty { display: none; }
+  .failed { color: #ffc2c2; margin-block-start: var(--space-4); }
+  input.trap { display: none; }
+</style>
