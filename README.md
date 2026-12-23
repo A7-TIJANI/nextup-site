@@ -24,6 +24,30 @@ npm run dev
 - Gallery: put files in `src/assets/gallery/`, then list them in `src/data/gallery.json`:
   `[{ "src": "src/assets/gallery/one.jpg", "alt": { "ar": "…", "en": "…" } }]`
 
+## Adding a project
+
+Put the thumbnail in `src/assets/works/`, then add an entry at the end of `src/data/works.json`.
+The fields are described in `src/lib/works.ts`:
+
+```json
+[
+  {
+    "id": "coffee-launch",
+    "category": "video",
+    "client": { "ar": "…", "en": "…", "public": true },
+    "title": { "ar": "…", "en": "…" },
+    "summary": { "ar": "…", "en": "…" },
+    "thumbnail": "src/assets/works/coffee-launch.jpg",
+    "youtubeId": "VIDEO_ID",
+    "vertical": false,
+    "uploadDate": "2027-01-31"
+  }
+]
+```
+
+`"public": false` hides the client name on the site. It stays readable in this file, so leave
+the name out entirely if the repository is public.
+
 ## Git workflow — one branch per batch
 
 Each batch is a branch + PR against `main`. Keep commits small and conventional:

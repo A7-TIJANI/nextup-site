@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import works from '../../data/works.json';
+import WorkCard from '../../components/WorkCard.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { works } from '../../lib/works';
 import gallery from '../../data/gallery.json';
 import { site } from '../../data/site';
 import { asset } from '../../lib/images';
@@ -12,18 +14,44 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 
-// The grid with filter, lightbox and video facade comes when real works exist.
-const items = works as { id: string; title: Record<Lang, string> }[];
+const categories = [...new Set(works.map((work) => work.category))];
+
+// Search engines need an upload date and a description for each video.
+const videos = works
+  .filter((work) => work.youtubeId && work.uploadDate)
+  .map((work) => ({
+    '@type': 'VideoObject',
+    name: work.title[lang],
+    description: work.summary?.[lang] || work.title[lang],
+    uploadDate: work.uploadDate,
+    thumbnailUrl: new URL(asset(work.thumbnail).src, Astro.site).href,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${work.youtubeId}`,
+  }));
+const videoJsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': videos }).replace(/</g, '\\u003c');
 const photos = gallery as { src: string; alt: Record<Lang, string> }[];
 ---
 <Base lang={lang} title={t(lang, 'meta.work.title')} description={t(lang, 'meta.work.description')}>
+  {videos.length > 0 && <script is:inline slot="head" type="application/ld+json" set:html={videoJsonLd} />}
   <div class="container section">
     <h1>{t(lang, 'work.title')}</h1>
 
-    {items.length ? (
+    {works.length ? (
       <>
         <p class="lead">{t(lang, 'work.subtitle')}</p>
-        <ul class="grid">{items.map((work) => <li class="card"><h2>{work.title[lang]}</h2></li>)}</ul>
+        {categories.length > 1 && (
+          <div class="filters" role="group" aria-label={t(lang, 'work.filter')} hidden>
+            <button type="button" data-filter="all" aria-pressed="true">{t(lang, 'work.all')}</button>
+            {categories.map((category) => (
+              <button type="button" data-filter={category} aria-pressed="false">{t(lang, `work.categories.${category}`)}</button>
+            ))}
+          </div>
+        )}
+        <ul class="grid">
+          {works.map((work) => (
+            <li id={work.id} data-category={work.category}><WorkCard lang={lang} work={work} /></li>
+          ))}
+        </ul>
+        {works.map((work) => <Lightbox lang={lang} work={work} />)}
       </>
     ) : (
       <div class="card empty">
@@ -48,7 +76,55 @@ const photos = gallery as { src: string; alt: Record<Lang, string> }[];
   </div>
 </Base>
 
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = [...filters.querySelectorAll('button')];
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const wanted = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        document.querySelectorAll<HTMLElement>('[data-category]').forEach((item) => {
+          item.hidden = wanted !== 'all' && item.dataset.category !== wanted;
+        });
+      }),
+    );
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((opener) => {
+    opener.addEventListener('click', () => {
+      const dialog = document.getElementById(`work-${opener.dataset.open}`) as HTMLDialogElement;
+      const player = dialog.querySelector<HTMLElement>('[data-video]');
+      if (player) {
+        const frame = document.createElement('iframe');
+        frame.src = player.dataset.video!;
+        frame.title = player.dataset.title!;
+        frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.replaceChildren(frame);
+      }
+      dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    // A click on the dark backdrop closes it too.
+    dialog.addEventListener('click', (event) => {
+      const box = dialog.getBoundingClientRect();
+      const { clientX: x, clientY: y, target } = event;
+      if (target === dialog && (x < box.left || x > box.right || y < box.top || y > box.bottom)) dialog.close();
+    });
+    // Removing the iframe stops the video.
+    dialog.addEventListener('close', () => dialog.querySelector('[data-video]')?.replaceChildren());
+  });
+</script>
+
 <style>
+  .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-6); }
+  .filters button { font: inherit; color: var(--white); background: none; border: 2px solid var(--teal); border-radius: 999px; padding: var(--space-2) var(--space-4); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--lime-light); border-color: var(--lime-light); color: var(--navy-900); }
   .lead { font-size: 1.2rem; }
   .empty { text-align: center; }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }

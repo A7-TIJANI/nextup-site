@@ -1,0 +1,29 @@
+---
+// With `href` the card is a link (Home). Without it, a button that opens the lightbox (Work).
+import { Image } from 'astro:assets';
+import { asset } from '../lib/images';
+import { clientName, type Work } from '../lib/works';
+import { t, type Lang } from '../i18n';
+const { lang, work, href } = Astro.props as { lang: Lang; work: Work; href?: string };
+const Tag = href ? 'a' : 'button';
+const client = clientName(work, lang);
+---
+<Tag class="work" href={href} type={href ? undefined : 'button'} data-open={href ? undefined : work.id}>
+  <span class="thumb">
+    <Image src={asset(work.thumbnail)} alt={work.title[lang]} widths={[360, 720]} sizes="(max-width: 40rem) 100vw, 24rem" />
+    {work.youtubeId && <span class="play" aria-hidden="true"></span>}
+  </span>
+  <span class="kind">{t(lang, `work.categories.${work.category}`)}{client && ` · ${client}`}</span>
+  <span class="title">{work.title[lang]}</span>
+</Tag>
+
+<style>
+  .work { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; height: 100%; padding: var(--space-3); background: var(--blue); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); border-radius: var(--radius-md); color: var(--white); font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+  .work:hover { border-color: var(--lime-light); color: var(--white); }
+  .thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-sm); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .play { position: absolute; inset: 0; margin: auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--lime-light); }
+  .play::after { content: ''; position: absolute; top: 1rem; left: 1.3rem; border-block: 0.75rem solid transparent; border-left: 1.2rem solid var(--navy-900); }
+  .kind { font-size: 0.875rem; }
+  .title { font-weight: 700; color: var(--lime-light); }
+</style>
