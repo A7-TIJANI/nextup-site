@@ -1,14 +1,87 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { languages, t, type Lang } from '../../i18n';
+import Logo from '../../components/Logo.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import Steps from '../../components/Steps.astro';
+import services from '../../data/services.json';
+import pricing from '../../data/pricing.json';
+import works from '../../data/works.json';
+import { site, whatsappLink } from '../../data/site';
+import { languages, t, tList, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+const whyPoints = tList<string>(lang, 'home.whyPoints');
+const latest = (works as { id: string; title: Record<Lang, string> }[]).slice(-3).reverse();
 ---
 <Base lang={lang} title={t(lang, 'meta.home.title')} description={t(lang, 'meta.home.description')}>
-  <div class="container section">
+  <section class="section container hero">
+    <Logo lang={lang} large />
     <h1>{t(lang, 'home.heroTitle')}</h1>
-  </div>
+    <!-- Answer-first sentence for search and AI engines (context.md section 11) -->
+    <p class="lead">{t(lang, 'home.lead')}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`/${lang}/services/`}>{t(lang, 'common.seeServicesAndPricing')}</a>
+      <a class="btn btn-outline" href={`/${lang}/contact/`}>{t(lang, 'common.getQuote')}</a>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'common.underOneRoof')}</h2>
+    <ul class="grid">{services.map((service) => <ServiceCard lang={lang} service={service} />)}</ul>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'home.packagesTeaser')}</h2>
+    <ul class="grid">{pricing.packages.map((pack) => <PackageCard lang={lang} pack={pack} />)}</ul>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'home.whyTitle')}</h2>
+    <ul class="grid why">{whyPoints.map((point) => <li>{point}</li>)}</ul>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'home.howTitle')}</h2>
+    <Steps lang={lang} />
+    <p class="lead">{t(lang, 'common.zeroChasing')}</p>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'home.workPreviewTitle')}</h2>
+    {latest.length ? (
+      <ul class="grid">{latest.map((work) => <li class="card"><h3>{work.title[lang]}</h3></li>)}</ul>
+    ) : (
+      <>
+        <p>{t(lang, 'work.empty')}</p>
+        <div class="actions start">
+          <a class="btn btn-outline" href={site.instagram} rel="noopener" target="_blank">{t(lang, 'work.followInstagram')}</a>
+          <a class="btn btn-outline" href={site.tiktok} rel="noopener" target="_blank">{t(lang, 'work.followTiktok')}</a>
+        </div>
+      </>
+    )}
+  </section>
+
+  <section class="section container hero">
+    <h2>{t(lang, 'home.ctaTitle')}</h2>
+    <div class="actions">
+      <a class="btn btn-primary" href={`/${lang}/contact/`}>{t(lang, 'common.getQuote')}</a>
+      <a class="btn btn-accent" href={whatsappLink(t(lang, 'contact.whatsappPrefill'))} rel="noopener" target="_blank">WhatsApp</a>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .section { padding-block: var(--space-12); }
+  .hero { text-align: center; }
+  .hero h1 { margin-block: var(--space-8) var(--space-4); }
+  .lead { font-size: 1.2rem; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+  .actions.start { justify-content: flex-start; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .why { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+  .why li { border-inline-start: 3px solid var(--lime); padding-inline-start: var(--space-4); }
+</style>

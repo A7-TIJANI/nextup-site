@@ -1,0 +1,20 @@
+---
+import ServiceIcon from './ServiceIcon.astro';
+import type { Lang } from '../i18n';
+import type services from '../data/services.json';
+const { lang, service } = Astro.props as { lang: Lang; service: (typeof services)[number] };
+---
+<li class="card">
+  <ServiceIcon name={service.icon} />
+  <h3><a href={`/${lang}/services/#${service.id}`}>{service.name[lang]}</a></h3>
+  <p>{service.short[lang]}</p>
+</li>
+
+<style>
+  .card { position: relative; padding: var(--space-6); }
+  h3 { margin-block-start: var(--space-3); }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+  .card:hover { border-color: var(--lime-light); }
+  p { margin: 0; }
+</style>
