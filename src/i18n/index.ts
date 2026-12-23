@@ -32,7 +32,8 @@ export function t(lang: Lang, key: string): string {
 /** Price formatting lives in ONE place (context.md section 5).
  *  English: $549 — Arabic: 549$ (symbol kept, digits Western in both). */
 export function formatPrice(lang: Lang, amount: number): string {
-  return lang === 'ar' ? `${amount}$` : `$${amount}`;
+  // Arabic prices are wrapped in Unicode isolates so "549$" keeps its order inside RTL text.
+  return lang === 'ar' ? `\u2066${amount}$\u2069` : `$${amount}`;
 }
 
 /** Format a possible price range: $110–$130 / 110$–130$ */
@@ -50,4 +51,13 @@ export function otherLang(lang: Lang): Lang {
 
 export function togglePath(lang: Lang, path: string): string {
   return path.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLang(lang)}`);
+}
+
+/** "2026-12" -> "December 2026" / "ديسمبر 2026" (Western digits in both). */
+export function formatMonth(lang: Lang, isoMonth: string): string {
+  return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${isoMonth}-01T00:00:00Z`));
 }

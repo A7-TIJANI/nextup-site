@@ -21,7 +21,11 @@
       "description": "Tell us about your brand and what you need. Reach Next Up through the form or WhatsApp and we'll get back to you with the next step."
     }
   },
-  "a11y": {"skip": "Skip to content", "menu": "Menu", "mainNav": "Main"},
+  "a11y": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main"
+  },
   "nav": {
     "home": "Home",
     "services": "Services & Pricing",
@@ -54,11 +58,26 @@
     ],
     "howTitle": "How we work",
     "howSteps": [
-      { "title": "Brief", "text": "We listen to your goals, brand and audience." },
-      { "title": "Plan", "text": "We build a clear monthly content plan." },
-      { "title": "Shoot", "text": "We prepare and shoot with a professional setup." },
-      { "title": "Edit & design", "text": "We turn raw footage into content ready to publish." },
-      { "title": "Publish & report", "text": "We publish, track performance and send a monthly report." }
+      {
+        "title": "Brief",
+        "text": "We listen to your goals, brand and audience."
+      },
+      {
+        "title": "Plan",
+        "text": "We build a clear monthly content plan."
+      },
+      {
+        "title": "Shoot",
+        "text": "We prepare and shoot with a professional setup."
+      },
+      {
+        "title": "Edit & design",
+        "text": "We turn raw footage into content ready to publish."
+      },
+      {
+        "title": "Publish & report",
+        "text": "We publish, track performance and send a monthly report."
+      }
     ],
     "workPreviewTitle": "From our work",
     "ctaTitle": "Ready to start?"
@@ -85,7 +104,12 @@
     "missionTitle": "Our mission",
     "mission": "To develop content creation and media and advertising production, with purely Sudanese hands.",
     "valuesTitle": "Our values",
-    "values": ["Excellence", "Integrity", "Innovation", "Consistency"],
+    "values": [
+      "Excellence",
+      "Integrity",
+      "Innovation",
+      "Consistency"
+    ],
     "founders": "Founders: Ali Saif, Amr Saif, Al-Hasan Abdelgawi."
   },
   "contact": {
@@ -95,7 +119,13 @@
     "email": "Email",
     "company": "Company or brand",
     "package": "Package",
-    "packageOptions": ["Growth", "Cinematic Studio", "Professional", "Custom", "Not sure"],
+    "packageOptions": [
+      "Growth",
+      "Cinematic Studio",
+      "Professional",
+      "Custom",
+      "Not sure"
+    ],
     "services": "Services you need",
     "message": "Your message",
     "consent": "By sending this form you agree to the privacy policy.",
@@ -129,6 +159,10 @@
     },
     "from": "from",
     "range": "{from}–{to}",
-    "lastConfirmed": "Prices last confirmed"
+    "lastConfirmed": "Prices last confirmed",
+    "list": "Our services",
+    "price": "Price",
+    "service": "Service",
+    "includedTitle": "What's in the package"
   }
 }

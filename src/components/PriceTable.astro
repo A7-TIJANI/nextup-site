@@ -1,0 +1,26 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang, caption, rows } = Astro.props as {
+  lang: Lang;
+  caption: string;
+  rows: { name: string; price: string }[];
+};
+---
+<table>
+  <caption class="sr-only">{caption}</caption>
+  <thead class="sr-only">
+    <tr><th scope="col">{t(lang, 'services.service')}</th><th scope="col">{t(lang, 'services.price')}</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr><th scope="row">{row.name}</th><td>{row.price}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding-block: var(--space-3); border-block-end: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); text-align: start; vertical-align: top; }
+  th { font-weight: 400; padding-inline-end: var(--space-4); }
+  td { text-align: end; font-weight: 700; color: var(--lime-light); white-space: nowrap; }
+</style>

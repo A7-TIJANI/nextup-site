@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import services from '../../data/services.json';
+import pricing from '../../data/pricing.json';
+import { languages, t, formatPrice, formatPriceRange, formatMonth, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const contact = `/${lang}/contact/`;
+
+// The "from" price in the meta description follows pricing.json.
+const lowest = Math.min(...pricing.packages.map((p) => p.price));
+const description = t(lang, 'meta.services.description').replace(
+  '{price}',
+  lang === 'ar' ? String(lowest) : formatPrice(lang, lowest),
+);
+
+const featureKeys = ['postsAndStories', 'reels', 'carousels', 'cinematicVideos', 'platformsManaged'] as const;
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+const addonRows = pricing.addons.map((a) => ({
+  name: a.name[lang],
+  price: formatPriceRange(lang, a.price, a.priceTo),
+}));
+const websiteRows = pricing.websites.map((w) => ({
+  name: w.name[lang],
+  price: w.priceFrom ? `${t(lang, 'services.from')} ${formatPrice(lang, w.price)}` : formatPrice(lang, w.price),
+}));
+---
+<Base lang={lang} title={t(lang, 'meta.services.title')} description={description}>
+  <section class="section container">
+    <h1>{t(lang, 'services.title')}</h1>
+    <p class="lead">{t(lang, 'services.intro')}</p>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'services.list')}</h2>
+    <ul class="grid">
+      {services.map((service) => (
+        <li class="card service" id={service.id}>
+          <ServiceIcon name={service.icon} />
+          <h3>{service.name[lang]}</h3>
+          <p>{service.short[lang]}</p>
+          {service.quoteOnly && (
+            <a class="btn btn-outline" href={`${contact}?service=${service.id}`} aria-label={`${t(lang, 'common.getQuote')}: ${service.name[lang]}`}>
+              {t(lang, 'common.getQuote')}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container">
+    <h2>{t(lang, 'services.packagesTitle')}</h2>
+    <ul class="grid">
+      {pricing.packages.map((pack) => (
+        <li class="card package" id={pack.id}>
+          <h3>{pack.name[lang]}</h3>
+          <p>{pack.positioning[lang]}</p>
+          <p class="price">{formatPrice(lang, pack.price)} <span>{t(lang, 'common.perMonth')}</span></p>
+          <h4 class="sr-only">{t(lang, 'services.includedTitle')}</h4>
+          <dl>
+            {featureKeys.map((key) => (
+              <div><dt>{capitalize(t(lang, `services.features.${key}`))}</dt><dd>{pack.features[key]}</dd></div>
+            ))}
+          </dl>
+          <p><strong>{capitalize(t(lang, 'services.features.includes'))}:</strong> {pack.features.includes[lang]}</p>
+          <a class="btn btn-primary" href={`${contact}?package=${pack.id}`} aria-label={`${t(lang, 'common.choosePackage')}: ${pack.name[lang]}`}>
+            {t(lang, 'common.choosePackage')}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container policy">
+    <h2>{t(lang, 'services.policyTitle')}</h2>
+    <ul>{pricing.policy.map((point) => <li>{point[lang]}</li>)}</ul>
+    <p class="confirmed">{t(lang, 'services.lastConfirmed')}: {formatMonth(lang, pricing.lastConfirmed)}</p>
+  </section>
+
+  <div class="container grid two section">
+    <section>
+      <h2>{t(lang, 'services.addonsTitle')}</h2>
+      <PriceTable lang={lang} caption={t(lang, 'services.addonsTitle')} rows={addonRows} />
+    </section>
+    <section>
+      <h2>{t(lang, 'services.websitesTitle')}</h2>
+      <PriceTable lang={lang} caption={t(lang, 'services.websitesTitle')} rows={websiteRows} />
+    </section>
+  </div>
+
+  <section class="section container" id="photoshoot-day">
+    <div class="card">
+      <h2>{t(lang, 'services.photoshootTitle')}</h2>
+      <p class="price">{formatPrice(lang, pricing.photoshoot.price)} <span>{pricing.photoshoot.unit[lang]}</span></p>
+      <p>{pricing.photoshoot.description[lang]}</p>
+      <a class="btn btn-outline" href={`${contact}?service=photoshoot`}>{t(lang, 'common.getQuote')}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: var(--space-12) 0; }
+  .section:last-of-type { padding-block-end: var(--space-12); }
+  .lead { font-size: 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--space-6); list-style: none; margin: 0; padding-inline-start: 0; }
+  .grid.two { margin-inline: auto; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: var(--space-12); padding-inline: var(--space-6); }
+  .card { padding: var(--space-6); }
+  .service, .package { display: flex; flex-direction: column; align-items: flex-start; }
+  .service h3 { margin-block-start: var(--space-3); }
+  .service .btn { margin-block-start: auto; }
+  .price { font-size: 2.25rem; font-weight: 700; color: var(--lime-light); }
+  .price span { font-size: 1rem; font-weight: 400; color: var(--white); }
+  dl { width: 100%; margin: 0 0 var(--space-4); }
+  dl div { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-block-end: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); }
+  dd { margin: 0; font-weight: 700; }
+  .package .btn { margin-block-start: auto; }
+  .policy li { margin-block-end: var(--space-2); }
+  .confirmed { font-size: 0.875rem; }
+</style>
