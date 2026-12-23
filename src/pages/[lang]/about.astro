@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { asset } from '../../lib/images';
+import { languages, t, tList, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const differences = tList<string>(lang, 'about.differencePoints');
+const values = tList<string>(lang, 'about.values');
+---
+<Base lang={lang} title={t(lang, 'meta.about.title')} description={t(lang, 'meta.about.description')}>
+  <div class="container section">
+    <h1>{t(lang, 'about.title')}</h1>
+    <p class="lead">{t(lang, 'about.intro')}</p>
+
+    {site.aboutPhoto ? (
+      <Image class="photo" src={asset(site.aboutPhoto)} alt={t(lang, 'about.photoAlt')} widths={[360, 720, 1152]} sizes="(max-width: 72rem) 100vw, 72rem" />
+    ) : (
+      <div class="photo placeholder pattern-bg" aria-hidden="true"></div>
+    )}
+
+    <h2>{t(lang, 'about.storyTitle')}</h2>
+    <p>{t(lang, 'about.story')}</p>
+
+    <h2>{t(lang, 'about.differenceTitle')}</h2>
+    <ul class="points">{differences.map((point) => <li>{point}</li>)}</ul>
+
+    <h2>{t(lang, 'about.missionTitle')}</h2>
+    <p class="lead">{t(lang, 'about.mission')}</p>
+
+    <h2>{t(lang, 'about.valuesTitle')}</h2>
+    <ul class="values">{values.map((value) => <li class="card">{value}</li>)}</ul>
+
+    <p><a class="btn btn-primary" href={`/${lang}/contact/`}>{t(lang, 'common.getQuote')}</a></p>
+  </div>
+</Base>
+
+<style>
+  .lead { font-size: 1.2rem; }
+  h2 { margin-block-start: var(--space-12); }
+  .photo { width: 100%; border-radius: var(--radius-lg); margin-block-start: var(--space-8); }
+  .placeholder { aspect-ratio: 21 / 9; border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); }
+  .points li { margin-block-end: var(--space-2); }
+  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-4); list-style: none; margin: 0 0 var(--space-12); padding: 0; }
+  .values li { padding: var(--space-6); text-align: center; font-weight: 700; }
+</style>
