@@ -119,6 +119,12 @@ const photos = gallery as { src: string; alt: Record<Lang, string> }[];
     // Removing the iframe stops the video.
     dialog.addEventListener('close', () => dialog.querySelector('[data-video]')?.replaceChildren());
   });
+
+  // /work/#id (the links on Home) opens that project straight away.
+  const linked = [...document.querySelectorAll<HTMLButtonElement>('[data-open]')].find(
+    (opener) => opener.dataset.open === location.hash.slice(1),
+  );
+  linked?.click();
 </script>
 
 <style>
