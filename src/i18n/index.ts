@@ -33,7 +33,8 @@ export function t(lang: Lang, key: string): string {
  *  English: $549 — Arabic: 549$ (symbol kept, digits Western in both). */
 export function formatPrice(lang: Lang, amount: number): string {
   // Arabic prices are wrapped in Unicode isolates so "549$" keeps its order inside RTL text.
-  return lang === 'ar' ? `\u2066${amount}$\u2069` : `$${amount}`;
+  const value = amount.toLocaleString('en-US'); // 1,249 in both languages
+  return lang === 'ar' ? `\u2066${value}$\u2069` : `$${value}`;
 }
 
 /** Format a possible price range: $110–$130 / 110$–130$ */
