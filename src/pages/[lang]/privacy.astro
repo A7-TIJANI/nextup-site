@@ -1,18 +1,35 @@
 ---
-// Placeholder until management's text passes legal review. noindex and left out of the sitemap.
+// The live site shows a placeholder until site.privacyApproved is true.
+// `npm run dev` shows the draft so it can be reviewed.
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
-import { languages, t, type Lang } from '../../i18n';
+import { languages, t, tList, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+
+type Section = { title: string; text: string[] };
+const showText = site.privacyApproved || import.meta.env.DEV;
+const sections = showText ? tList<Section>(lang, 'privacy.sections') : [];
+if (showText && import.meta.env.PUBLIC_ANALYTICS_TOKEN) {
+  sections.push({ title: t(lang, 'privacy.analytics.title'), text: tList(lang, 'privacy.analytics.text') });
+}
 ---
-<Base lang={lang} title={t(lang, 'meta.privacy.title')} description={t(lang, 'meta.privacy.description')} noindex>
+<Base lang={lang} title={t(lang, 'meta.privacy.title')} description={t(lang, 'meta.privacy.description')} noindex={!site.privacyApproved}>
   <div class="container section">
     <h1>{t(lang, 'privacy.title')}</h1>
-    <p>{t(lang, 'privacy.body')}</p>
+    {showText ? (
+      sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.text.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      ))
+    ) : (
+      <p>{t(lang, 'privacy.body')}</p>
+    )}
     <p><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p>
   </div>
 </Base>

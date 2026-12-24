@@ -195,7 +195,58 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "body": "We are preparing our privacy policy and will publish it here soon. For any question about your data, email us."
+    "body": "We are preparing our privacy policy and will publish it here soon. For any question about your data, email us.",
+    "sections": [
+      {
+        "title": "Who we are",
+        "text": [
+          "Next Up is a Sudanese media and content-production team based in Egypt. This policy explains what happens to your information when you use this website."
+        ]
+      },
+      {
+        "title": "What we collect",
+        "text": [
+          "When you send the contact form, we receive your name, phone or WhatsApp number, message and the language of the page. If you choose to give them, we also receive your email, company or brand, package and services.",
+          "You do not need an account, and this site does not ask for payment details."
+        ]
+      },
+      {
+        "title": "Why we use it",
+        "text": [
+          "We use it only to answer your request, prepare a quote and follow up on the work you ask for. We do not sell it or use it for unrelated marketing."
+        ]
+      },
+      {
+        "title": "Who else handles it",
+        "text": [
+          "A form delivery service passes your message to our email inbox, which is provided by Google (Gmail). Our hosting provider processes technical data such as your IP address to deliver the pages. These providers may store data outside your country."
+        ]
+      },
+      {
+        "title": "WhatsApp, videos and links",
+        "text": [
+          "If you contact us on WhatsApp, or open Instagram or TikTok, their own privacy policies apply. Videos load from YouTube only after you choose to play them."
+        ]
+      },
+      {
+        "title": "How long we keep it",
+        "text": [
+          "We keep your message for as long as we need to answer it and carry out any work that follows, then delete it."
+        ]
+      },
+      {
+        "title": "Your choices",
+        "text": [
+          "You can ask to see, correct or delete your information by writing to the email address below."
+        ]
+      }
+    ],
+    "analytics": {
+      "title": "Visit statistics",
+      "text": [
+        "We use Cloudflare Web Analytics to count visits. It does not use cookies."
+      ]
+    }
   },
   "notFound": {
     "title": "Page not found",
