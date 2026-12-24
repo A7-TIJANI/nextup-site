@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://nextup-media.example',
   trailingSlash: 'always',
+  compressHTML: true, // keep the Astro 5 whitespace handling
   i18n: {
     defaultLocale: 'ar',
     locales: ['ar', 'en'],
