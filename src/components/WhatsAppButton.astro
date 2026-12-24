@@ -3,7 +3,9 @@ import { whatsappLink } from '../data/site';
 import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 ---
-<a class="wa" href={whatsappLink(t(lang, 'contact.whatsappPrefill'))} rel="noopener" target="_blank">WhatsApp</a>
+<aside aria-label="WhatsApp">
+  <a class="wa" href={whatsappLink(t(lang, 'contact.whatsappPrefill'))} rel="noopener" target="_blank">WhatsApp</a>
+</aside>
 
 <style>
   .wa { position: fixed; inset-block-end: var(--space-4); inset-inline-end: var(--space-4); z-index: 10; background: var(--teal); color: var(--navy-900); font-weight: 700; text-decoration: none; padding: var(--space-3) var(--space-6); border-radius: 999px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.35); }
