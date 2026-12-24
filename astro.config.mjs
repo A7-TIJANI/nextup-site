@@ -10,7 +10,7 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'ar',
     locales: ['ar', 'en'],
-    routing: { prefixDefaultLocale: true },
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   integrations: [
     sitemap({

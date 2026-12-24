@@ -1,4 +1,15 @@
 ---
-// Root redirects to the Arabic homepage (Arabic is the default locale).
-return Astro.redirect('/ar/');
+// Root sends visitors straight to the Arabic homepage (Arabic is the default locale).
+// Written by hand because Astro.redirect() waits 2 seconds on a static build.
 ---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/ar/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/ar/', Astro.site).href} />
+    <title>Next Up</title>
+  </head>
+  <body><a href="/ar/">نكست أب</a></body>
+</html>
