@@ -8,6 +8,10 @@ import { site } from './src/data/site';
 export default defineConfig({
   site: 'https://nextup-media.example',
   trailingSlash: 'always',
+  // Keep scripts and styles in files, so the security policy in public/_headers
+  // does not need to allow inline code.
+  build: { inlineStylesheets: 'never' },
+  vite: { build: { assetsInlineLimit: 0 } },
   compressHTML: true, // keep the Astro 5 whitespace handling
   i18n: {
     defaultLocale: 'ar',

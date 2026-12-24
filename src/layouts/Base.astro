@@ -23,6 +23,7 @@ interface Props {
 
 const { lang, title, description, noindex = false } = Astro.props;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
 ---
 
 <!doctype html>
@@ -35,7 +36,10 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0c2e45" />
-    <!-- Analytics slot: add Cloudflare Web Analytics or Plausible here later (context.md section 17) -->
+    <!-- Cloudflare Web Analytics (no cookies). Off unless PUBLIC_ANALYTICS_TOKEN is set. -->
+    {analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    )}
     <slot name="head" />
   </head>
   <body class="pattern-bg">
