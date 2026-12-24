@@ -69,12 +69,25 @@ Each batch is a branch + PR against `main`. Keep commits small and conventional:
 | `chore/a11y-performance` | Accessibility + Lighthouse pass, 404 |
 | `chore/deploy-config` | Hosting config, noindex flag wiring |
 
+## Deploying (Cloudflare Pages)
+
+1. In the Cloudflare dashboard, create a **Pages** project and connect this GitHub repository.
+2. Framework preset **Astro**, build command `npm run build`, output directory `dist`,
+   production branch `main`. The Node version comes from `.nvmrc`.
+3. For a preview, add no environment variables: search engines are blocked and the
+   contact form is hidden.
+4. Set `site` in `astro.config.mjs` to the address Cloudflare gives you, then push.
+   Sharing images and `robots.txt` are built from it.
+5. At launch (see the checklist), add `PUBLIC_FORM_ENDPOINT` and `PUBLIC_ALLOW_INDEXING=true`
+   in the project's environment variables, then redeploy. The local `.env` is not used online.
+
 ## Before launch checklist
+
 
 - [ ] Real domain in `astro.config.mjs` (`site`)
 - [ ] Replace the temporary `public/og-*.jpg` and icons once the real logo arrives
 - [ ] `PUBLIC_ALLOW_INDEXING=true`
-- [ ] Form endpoint in `.env` (Privacy Policy text must exist before enabling the form)
+- [ ] Form endpoint set in the hosting environment variables (Privacy Policy text must exist before enabling the form)
 - [ ] Team approves Arabic (MSA rewrite) + English copy and all prices
 - [ ] Logo SVGs in `src/assets/logo/` (all 9 versions + pattern)
 - [ ] Original photos for gallery/About
