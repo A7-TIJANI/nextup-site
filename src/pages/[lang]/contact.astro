@@ -9,8 +9,9 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
-// The live site hides the form until an endpoint is set; `npm run dev` always shows it.
-const showForm = Boolean(endpoint) || import.meta.env.DEV;
+// The live site needs both an endpoint and an approved Privacy Policy.
+// `npm run dev` always shows the form.
+const showForm = (Boolean(endpoint) && site.privacyApproved) || import.meta.env.DEV;
 ---
 <Base lang={lang} title={t(lang, 'meta.contact.title')} description={t(lang, 'meta.contact.description')}>
   <div class="container section">

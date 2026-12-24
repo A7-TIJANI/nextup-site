@@ -12,6 +12,10 @@ export const site = {
   tiktok: 'https://tiktok.com/@nextup_media_',
   whatsappNumber: '201147529412', // international format, no "+"
 
+  // Set to true only after management approves the Privacy Policy text and a legal
+  // reviewer has checked it. It publishes the text and allows the form on the live site.
+  privacyApproved: false as boolean,
+
   // Playbook download button renders only when this is not empty.
   // Turn it on only when the playbook's prices match the site.
   playbookUrl: '' as string,

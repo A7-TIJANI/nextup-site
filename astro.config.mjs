@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { site } from './src/data/site';
 
 // TODO(domain): replace the placeholder site URL when the real domain exists.
 // Until then the free preview subdomain is used and indexing is disabled
@@ -19,8 +20,8 @@ export default defineConfig({
         defaultLocale: 'ar',
         locales: { ar: 'ar', en: 'en' },
       },
-      // Leave out the "/" redirect and the privacy placeholder.
-      filter: (page) => new URL(page).pathname !== '/' && !page.includes('/privacy'),
+      // Leave out the "/" redirect, and the privacy page until its text is approved.
+      filter: (page) => new URL(page).pathname !== '/' && (site.privacyApproved || !page.includes('/privacy')),
     }),
   ],
 });
