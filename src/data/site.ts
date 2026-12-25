@@ -14,7 +14,7 @@ export const site = {
 
   // Set to true only after management approves the Privacy Policy text and a legal
   // reviewer has checked it. It publishes the text and allows the form on the live site.
-  privacyApproved: false as boolean,
+  privacyApproved: true as boolean,
 
   // Playbook download button renders only when this is not empty.
   // Turn it on only when the playbook's prices match the site.
@@ -22,7 +22,7 @@ export const site = {
 
   // About page group photo. Empty = triangle-pattern placeholder.
   // Put the file in src/assets/ and write its path, e.g. 'src/assets/about/team.jpg'.
-  aboutPhoto: '' as string,
+  aboutPhoto: 'src/assets/about/team.jpg' as string,
 } as const;
 
 export const whatsappLink = (message: string) =>
