@@ -15,7 +15,7 @@ const links = [
 ---
 <footer>
   <div class="container">
-    <Logo lang={lang} />
+    <Logo lang={lang} variant="footer" />
     <p>{t(lang, 'footer.tagline')}</p>
     <ul>{links.map(([key, href]) => <li><a href={href}>{t(lang, key)}</a></li>)}</ul>
     <ul>

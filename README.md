@@ -85,11 +85,10 @@ Each batch is a branch + PR against `main`. Keep commits small and conventional:
 
 
 - [ ] Real domain in `astro.config.mjs` (`site`)
-- [ ] Replace the temporary `public/og-*.jpg` and icons once the real logo arrives
 - [ ] `PUBLIC_ALLOW_INDEXING=true`
 - [ ] Privacy Policy draft (`privacy.sections` in `src/i18n/*.json`, visible with `npm run dev`)
       approved and legally reviewed, then `privacyApproved: true` in `src/data/site.ts`
 - [ ] Form endpoint set in the hosting environment variables (the form stays hidden until the step above)
 - [ ] Team approves Arabic (MSA rewrite) + English copy and all prices
-- [ ] Logo SVGs in `src/assets/logo/` (all 9 versions + pattern)
-- [ ] Original photos for gallery/About
+- [ ] Original photos for the gallery
+- [ ] Optional: vector (SVG) logo files and the official pattern
